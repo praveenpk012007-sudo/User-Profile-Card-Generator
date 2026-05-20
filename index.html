@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create and manage beautiful user profile cards with our premium profile card generator.">
+    <title>Profile Card Generator — Create Stunning Profile Cards</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>">
+</head>
+<body>
+    <div class="bg-orb"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Profile Card Generator</h1>
+                <p class="app-subtitle">Create stunning profile cards in seconds</p>
+            </div>
+            <div class="header-badge">
+                <span class="badge">✨ Premium</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Form Panel -->
+            <aside class="form-panel">
+                <div class="form-header">
+                    <h2 class="form-title" id="form-title">Create Profile</h2>
+                    <p class="form-subtitle">Fill in the details below</p>
+                </div>
+                
+                <form id="profile-form" novalidate>
+                    <input type="hidden" id="edit-id" value="">
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name *</label>
+                        <input type="text" class="form-input" id="name" placeholder="John Doe" maxlength="100" required>
+                        <span class="form-error" id="name-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="bio">Bio / Description *</label>
+                        <textarea class="form-textarea" id="bio" placeholder="Tell us about yourself..." maxlength="500" required></textarea>
+                        <div class="char-count"><span id="bio-count">0</span>/500</div>
+                        <span class="form-error" id="bio-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Profile Image</label>
+                        <div class="image-input-toggle">
+                            <button type="button" class="toggle-btn active" id="toggle-url" onclick="toggleImageInput('url')">🔗 URL</button>
+                            <button type="button" class="toggle-btn" id="toggle-upload" onclick="toggleImageInput('upload')">📁 Upload</button>
+                        </div>
+                        <div id="url-input-group">
+                            <input type="url" class="form-input" id="image_url" placeholder="https://example.com/photo.jpg">
+                        </div>
+                        <div id="upload-input-group" style="display:none;">
+                            <label class="upload-area" for="image_file" id="upload-area">
+                                <span class="upload-icon">📷</span>
+                                <span class="upload-text">Click or drag to upload</span>
+                                <span class="upload-hint">PNG, JPG, GIF, WebP — Max 5MB</span>
+                                <input type="file" id="image_file" accept="image/*" hidden>
+                            </label>
+                        </div>
+                        <div class="image-preview-container" id="image-preview-container" style="display:none;">
+                            <img id="image-preview" class="image-preview" src="" alt="Preview">
+                            <button type="button" class="btn-remove-preview" onclick="removePreview()">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email <span class="optional">(optional)</span></label>
+                        <input type="email" class="form-input" id="email" placeholder="john@example.com">
+                        <span class="form-error" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="location">Location <span class="optional">(optional)</span></label>
+                        <input type="text" class="form-input" id="location" placeholder="New York, USA" maxlength="100">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submit-btn">
+                            <span class="btn-text">✨ Generate Profile</span>
+                            <span class="btn-loader" style="display:none;">⏳</span>
+                        </button>
+                        <button type="button" class="btn-cancel" id="cancel-btn" style="display:none;" onclick="cancelEdit()">Cancel Edit</button>
+                    </div>
+                </form>
+            </aside>
+
+            <!-- Profiles Section -->
+            <section class="profiles-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Saved Profiles</h2>
+                        <p class="section-subtitle">Your collection of profile cards</p>
+                    </div>
+                    <span class="profile-count" id="profile-count">0 profiles</span>
+                </div>
+
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="search-input" placeholder="Search profiles by name, bio, or location...">
+                </div>
+
+                <div class="profiles-grid" id="profiles-grid">
+                    <!-- Cards injected by JS -->
+                </div>
+
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">👤</div>
+                    <h3>No profiles yet</h3>
+                    <p>Create your first profile card using the form</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="delete-modal" style="display:none;">
+        <div class="modal">
+            <div class="modal-icon">⚠️</div>
+            <h3 class="modal-title">Delete Profile?</h3>
+            <p class="modal-text">This action cannot be undone. The profile card will be permanently removed.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel-modal" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-confirm-delete" id="confirm-delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
